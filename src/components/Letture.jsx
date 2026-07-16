@@ -129,7 +129,7 @@ In fondo, la montagna insegna che conoscersi davvero richiede fatica, essenziali
     },
     {
       title: "La salita come immagine della vita",
-      author: "Ispirato a Pier Giorgio Frassati",
+      author: "Ispirato a San Pier Giorgio Frassati",
       icon: FaUser,
       color: "from-green-500 to-emerald-600",
       text: (
@@ -174,7 +174,7 @@ In fondo, la montagna insegna che conoscersi davvero richiede fatica, essenziali
     },
     {
       title: "La montagna e il mistero della creazione",
-      author: "Ispirato a Giovanni Paolo II",
+      author: "Ispirato a San Giovanni Paolo II",
       icon: FaFeatherAlt,
       color: "from-purple-500 to-pink-600",
       text: (

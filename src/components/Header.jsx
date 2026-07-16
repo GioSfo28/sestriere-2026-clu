@@ -160,35 +160,6 @@ const Header = () => {
                 ))}
               </nav>
 
-              {/* Divider Social */}
-              <div className="w-full max-w-sm flex items-center gap-4 mb-8">
-                <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gray-300" />
-                <span className="text-xs text-gray-400 uppercase tracking-widest font-medium">Social</span>
-                <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gray-300" />
-              </div>
-
-              {/* Social Links */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="flex gap-4"
-              >
-                <a
-                  href="https://www.instagram.com/tuo_profilo/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-                >
-                  <FaInstagram className="text-xl" />
-                </a>
-                <a
-                  href="mailto:clu.sestriere@email.it"
-                  className="w-12 h-12 bg-gradient-to-br from-clu-primary to-clu-accent rounded-2xl flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
-                >
-                  <FaEnvelope className="text-xl" />
-                </a>
-              </motion.div>
 
               <motion.p
                 initial={{ opacity: 0 }}
