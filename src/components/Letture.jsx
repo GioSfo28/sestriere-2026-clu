@@ -37,7 +37,7 @@ Per questo la montagna è un luogo educativo. Insegna che non si vive davvero so
     },
     {
       title: "La salita come immagine della vita",
-      author: "Ispirato a Pier Giorgio Frassati",
+      author: "Ispirato a San Pier Giorgio Frassati",
       content: `La montagna, per Pier Giorgio Frassati, non era soltanto un luogo di sport o di avventura, ma una vera scuola dell'anima. Nelle sue parole e nel suo modo di vivere emerge l'idea che salire non significhi soltanto conquistare una vetta, ma educarsi a desiderare qualcosa di più alto. Frassati amava profondamente i monti e vedeva in essi una bellezza capace di mettere il cuore in movimento, fino a far nascere il desiderio di contemplare la grandezza del Creatore. Le testimonianze sulla sua spiritualità confermano che l'esperienza della montagna era per lui strettamente legata alla vita interiore e alla preghiera.
 
 "Ogni salita, però, chiede fatica. E proprio qui la montagna diventa una metafora limpida della vita."
@@ -50,7 +50,7 @@ Il motto "Verso l'alto", associato alla figura di Frassati, esprime bene questa 
     },
     {
       title: "La montagna e il mistero della creazione",
-      author: "Ispirato a Giovanni Paolo II",
+      author: "Ispirato a San Giovanni Paolo II",
       content: `Davanti alla montagna l'uomo ritrova, quasi senza accorgersene, il senso del mistero. Giovanni Paolo II ha spesso mostrato una profonda sensibilità per il creato, visto non come semplice scenario, ma come segno di una presenza più grande. La montagna, con la sua maestà silenziosa, rende evidente questa esperienza: non siamo davanti a qualcosa che possiamo possedere del tutto, ma davanti a una realtà che ci supera e ci invita alla contemplazione.
 
 "La montagna, allora, non è soltanto luogo di ascesa fisica, ma spazio spirituale in cui il cuore si fa più umile e più grande insieme."
