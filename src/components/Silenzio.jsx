@@ -1,13 +1,12 @@
-// src/components/Silenzio.jsx
 import React from "react";
 import { motion } from "framer-motion";
 import {
   FaEye,
   FaMountain,
   FaHeart,
-  FaUsers,
   FaFeather,
   FaRegSun,
+  FaQuoteLeft,
 } from "react-icons/fa";
 
 const Silenzio = () => {
@@ -38,30 +37,44 @@ const Silenzio = () => {
   ];
 
   return (
-    <section className="w-full bg-white py-16" id="Silenzio">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="w-full bg-white relative overflow-hidden" id="Silenzio">
+      {/* Sfondo decorativo */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-clu-accent/5 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-clu-primary/5 rounded-full blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-clu-accent/3 rounded-full blur-3xl" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           variants={fadeIn}
         >
-          <div className="text-center mb-12">
+          {/* Intestazione */}
+          <div className="text-center mb-16">
+            <div className="flex justify-center mb-4">
+              <div className="w-16 h-1 bg-gradient-to-r from-clu-accent to-blue-400 rounded-full" />
+            </div>
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-clu-primary">
               Il silenzio che educa
             </h2>
-            <p className="text-lg text-gray-600 font-light leading-relaxed mt-4 max-w-3xl mx-auto">
-              Nel movimento di CL, il silenzio non è solo una pausa, ma uno strumento educativo per guardare, desiderare e riconoscere la presenza del Mistero.
+            <p className="text-lg text-gray-600 font-light leading-relaxed mt-4 max-w-3xl mx-auto text-justify">
+              Nel movimento di Comunione e Liberazione, il silenzio non è solo una pausa, ma uno strumento educativo per guardare, desiderare e riconoscere la presenza del Mistero.
             </p>
           </div>
 
-          {/* Introduzione */}
+          {/* Introduzione con citazione */}
           <motion.div
-            className="relative bg-gradient-to-br from-clu-primary/5 to-clu-accent/5 rounded-3xl p-8 md:p-12 border border-clu-accent/20 mb-16"
+            className="relative bg-gradient-to-br from-clu-primary/5 to-clu-accent/5 rounded-3xl p-8 md:p-12 border border-clu-accent/20 mb-16 shadow-lg"
             variants={fadeIn}
           >
-            <div className="max-w-4xl mx-auto">
-              <p className="text-xl text-gray-700 leading-relaxed italic">
+            <div className="absolute -top-4 -left-4 text-4xl text-clu-accent/20">
+              <FaQuoteLeft />
+            </div>
+            <div className="max-w-4xl mx-auto relative">
+              <p className="text-xl text-gray-700 leading-relaxed text-justify italic">
                 «Il silenzio durante la gita non è una regola formale, ma un invito a fare un'esperienza più densa: godere della bellezza, legarsi ai compagni e ricordarsi che c'è un significato più grande dietro le cose che guardiamo.»
               </p>
               <div className="mt-4 text-right text-clu-accent font-semibold">
@@ -82,46 +95,53 @@ const Silenzio = () => {
                   hidden: { opacity: 0, y: 30 },
                   visible: { opacity: 1, y: 0, transition: { delay: index * 0.15, duration: 0.6 } },
                 }}
-                whileHover={{ scale: 1.03, boxShadow: "0 20px 40px -12px rgba(0,0,0,0.2)" }}
-                className="bg-white rounded-3xl p-8 shadow-xl border border-gray-100 transition-all duration-300"
+                whileHover={{ scale: 1.03, boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)" }}
+                className="group bg-white rounded-3xl p-8 shadow-xl border border-gray-100 transition-all duration-300 hover:border-clu-accent/30"
               >
-                <div className={`w-16 h-16 bg-gradient-to-br ${card.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg`}>
+                <div className={`w-16 h-16 bg-gradient-to-br ${card.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
                   <card.icon className="text-3xl text-white" />
                 </div>
                 <h3 className="text-2xl font-bold text-clu-primary mb-4">{card.title}</h3>
-                <p className="text-gray-600 leading-relaxed">{card.desc}</p>
+                <p className="text-gray-600 leading-relaxed text-justify">{card.desc}</p>
               </motion.div>
             ))}
           </div>
 
+          {/* Linea decorativa */}
+          <div className="flex justify-center mb-16">
+            <div className="w-24 h-1 bg-gradient-to-r from-transparent via-clu-accent/50 to-transparent rounded-full" />
+          </div>
+
           {/* Citazione finale */}
           <motion.div
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-clu-primary/10 to-clu-accent/10 p-8 border border-clu-primary/10"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-clu-primary/5 via-white to-clu-accent/5 p-8 md:p-12 border border-clu-primary/10 shadow-xl"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeIn}
           >
+            {/* Decorazioni */}
+            <div className="absolute top-0 right-0 w-40 h-40 bg-clu-accent/5 rounded-full blur-2xl" />
+            <div className="absolute bottom-0 left-0 w-40 h-40 bg-clu-primary/5 rounded-full blur-2xl" />
+            
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-shrink-0 w-24 h-24 bg-clu-primary/20 rounded-full flex items-center justify-center">
+              <div className="flex-shrink-0 w-24 h-24 bg-gradient-to-br from-clu-primary/20 to-clu-accent/20 rounded-full flex items-center justify-center shadow-lg">
                 <FaFeather className="text-4xl text-clu-primary" />
               </div>
               <div>
-                <p className="text-xl text-gray-800 font-medium leading-relaxed">
+                <p className="text-xl text-gray-800 font-medium leading-relaxed text-justify">
                   «Il silenzio crea lo spazio interiore affinché lo stupore, quello che Giussani definisce "Senso Religioso", possa emergere, essere ascoltato e riconosciuto, senza essere soffocato dalla distrazione.»
                 </p>
                 <div className="mt-4 flex items-center gap-2 text-clu-accent">
-                  <FaHeart className="text-sm" />
-                  <span className="font-semibold">Camminare in silenzio è già pregare</span>
+                  <div className="w-8 h-px bg-clu-accent/50" />
+                  <span className="font-semibold tracking-wide">Camminare in silenzio è già pregare</span>
+                  <div className="w-8 h-px bg-clu-accent/50" />
                 </div>
               </div>
             </div>
-            {/* Decorazione angolare */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-clu-accent/5 rounded-full blur-2xl" />
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-clu-primary/5 rounded-full blur-2xl" />
           </motion.div>
 
-          {/* CTA (opzionale) */}
+          {/* CTA */}
           <motion.div
             className="text-center mt-16"
             initial="hidden"
@@ -131,9 +151,10 @@ const Silenzio = () => {
           >
             <a
               href="#Gite"
-              className="inline-block px-10 py-4 bg-clu-accent text-white font-bold text-lg uppercase tracking-wide rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1"
+              className="group inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-clu-accent to-blue-400 text-white font-bold text-lg uppercase tracking-wide rounded-full shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105"
             >
-              Scopri le nostre gite
+              <span>Scopri le nostre gite</span>
+              <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
             </a>
           </motion.div>
         </motion.div>

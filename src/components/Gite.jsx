@@ -23,71 +23,128 @@ import {
 
 const Gite = () => {
   const [activeTab, setActiveTab] = useState("media");
+  const [activeSubTab, setActiveSubTab] = useState(0);
 
   const giteData = {
     media: {
       label: "Gita Media",
       icon: FaHiking,
-      description: "Un percorso intermedio per godersi la montagna senza affaticarsi troppo. Adatto a tutti.",
-      distance: "8 km",
-      elevation: "350 m",
-      duration: "3-4 ore",
-      difficulty: "Media",
-      meeting: "Piazzale funivia, ore 9:00",
-      komoot: "https://www.komoot.com/tour/1234567890",
-      notes: "Si consiglia di portare pranzo al sacco e borraccia. Il sentiero è ben segnalato.",
       availableFrom: new Date(2026, 7, 8, 17, 0, 0),
       gitaDate: "9 agosto 2026",
+      options: [
+        {
+          id: "lago-nero",
+          name: "Lago Nero - Lago dei 7 Colori",
+          distance: "9,51 km",
+          elevation: "487 m",
+          duration: "5 ore",
+          difficulty: "Medio",
+          meeting: "Piazzale funivia, ore 9:00",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/lago-nero-lago-dei-7-colori-79911715",
+          description: "Un percorso che porta alla scoperta del Lago Nero e del Lago dei 7 Colori, due gioielli alpini dalle acque cristalline. Panorami mozzafiato sulle Alpi Cozie.",
+        },
+        {
+          id: "monte-sises",
+          name: "Passo San Giacomo - Monte Sises",
+          distance: "13,19 km",
+          elevation: "677 m",
+          duration: "5-6 ore",
+          difficulty: "Difficile",
+          meeting: "Piazzale funivia, ore 9:00",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/sestriere-passo-san-giacomo-monte-sises-54337863",
+          description: "Un'escursione che dal Passo San Giacomo porta fino alla vetta del Monte Sises (2.678 m). Un percorso tecnico con tratti ripidi che regala un panorama spettacolare.",
+        },
+        {
+          id: "grand-puy-lauson",
+          name: "Grand Puy - Lago Lauson",
+          distance: "9,81 km",
+          elevation: "647 m",
+          duration: "3-4 ore",
+          difficulty: "Medio",
+          meeting: "Piazzale funivia, ore 9:00",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/grand-puy-lago-lauson-col-lauson-anello-79825430",
+          description: "Un anello che tocca il Grand Puy (2.470 m) e il Lago Lauson, con panorami spettacolari sulla valle. Un'escursione completa e appagante, adatta anche a chi ha un buon allenamento.",
+        },
+      ],
     },
     lunga: {
       label: "Gita Lunga",
       icon: FaMountain,
-      description: "Un'escursione più impegnativa per chi ama camminare e vuole raggiungere vette panoramiche.",
-      distance: "14 km",
-      elevation: "750 m",
-      duration: "5-6 ore",
-      difficulty: "Alta",
-      meeting: "Parcheggio Colle, ore 8:30",
-      komoot: "https://www.komoot.com/tour/0987654321",
-      notes: "Percorso con tratti esposti. Necessario essere ben allenati. Portare almeno 1.5 litri d'acqua.",
       availableFrom: new Date(2026, 7, 10, 17, 0, 0),
       gitaDate: "11 agosto 2026",
+      options: [
+        {
+          id: "monte-chaberton",
+          name: "Monte Chaberton - Monginevro",
+          distance: "15,88 km",
+          elevation: "1.195 m",
+          duration: "5-6 ore",
+          difficulty: "Difficile",
+          meeting: "Parcheggio Colle, ore 8:30",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/monte-chaberton-da-monginevro-claviere-52257087",
+          description: "Una delle cime più iconiche delle Alpi Cozie. Il Monte Chaberton (3.073 m) domina la valle con la sua imponente presenza. Un'escursione per veri appassionati di alta montagna.",
+        },
+        {
+          id: "monte-fraiteve",
+          name: "Monte Fraiteve - Sestriere",
+          distance: "18,08 km",
+          elevation: "695 m",
+          duration: "7-8 ore",
+          difficulty: "Difficile",
+          meeting: "Parcheggio Colle, ore 8:30",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/monte-fraiteve-sestriere-25-ago-16-14520217",
+          description: "Un anello impegnativo che porta alla vetta del Monte Fraiteve (2.697 m). Panorama a 360° sulle Alpi, con vista sulla valle di Sestriere. Una delle cime più iconiche della zona.",
+        },
+        {
+          id: "laux-albergian",
+          name: "Laux - Lago dell'Albergian",
+          distance: "18,04 km",
+          elevation: "908 m",
+          duration: "5-6 ore",
+          difficulty: "Molto difficile",
+          meeting: "Parcheggio Colle, ore 8:30",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/laux-lago-dellalbergian-180354144",
+          description: "Un percorso impegnativo che porta a scoprire il Lago dell'Albergian (2.364 m), un gioiello nascosto tra le montagne. Natura incontaminata e silenzio assoluto.",
+        },
+      ],
     },
     breve: {
       label: "Gita Breve",
       icon: FaSignOutAlt,
-      description: "Un'escursione leggera e breve, perfetta per famiglie o per chi ha poco tempo.",
-      distance: "4 km",
-      elevation: "150 m",
-      duration: "1.5-2 ore",
-      difficulty: "Facile",
-      meeting: "Piazzale hotel, ore 10:00",
-      komoot: "https://www.komoot.com/tour/1122334455",
-      notes: "Adatto anche ai bambini. Sentiero pianeggiante con bellissimi scorci.",
       availableFrom: new Date(2026, 7, 12, 17, 0, 0),
       gitaDate: "13 agosto 2026",
+      options: [
+        {
+          id: "chisonetto",
+          name: "Diga del Chisonetto",
+          distance: "5,13 km",
+          elevation: "131 m",
+          duration: "1.5-2 ore",
+          difficulty: "Facile",
+          meeting: "Piazzale hotel, ore 10:00",
+          wikiloc: "https://it.wikiloc.com/percorsi-escursionismo/sestriere-diga-del-chisonetto-28168281",
+          description: "Una piacevole passeggiata in anello fino alla Diga del Chisonetto (2.163 m). Percorso pianeggiante e adatto a tutti, con bellissimi scorci sul lago e sulla montagna.",
+        },
+      ],
     },
   };
 
-  const now = new Date();
+  // 🔒 MODALITÀ TEST: tutte le gite sempre visibili
   const getGitaStatus = (key) => {
     const gita = giteData[key];
-    const isAvailable = now >= gita.availableFrom;
-    return { isAvailable, availableDate: gita.availableFrom };
+    return { isAvailable: true, availableDate: gita.availableFrom };
   };
 
   useEffect(() => {
-    const currentStatus = getGitaStatus(activeTab);
-    if (!currentStatus.isAvailable) {
-      const firstAvailable = Object.keys(giteData).find(key => getGitaStatus(key).isAvailable);
-      if (firstAvailable) {
-        setActiveTab(firstAvailable);
-      }
+    const currentCategory = giteData[activeTab];
+    if (currentCategory && activeSubTab >= currentCategory.options.length) {
+      setActiveSubTab(0);
     }
-  }, [activeTab]);
+  }, [activeTab, activeSubTab]);
 
-  const activeGita = giteData[activeTab];
+  const activeCategory = giteData[activeTab];
   const { isAvailable, availableDate } = getGitaStatus(activeTab);
+  const activeGita = activeCategory?.options[activeSubTab] || activeCategory?.options[0];
 
   const preparationTips = [
     { icon: FaSuitcase, title: "Zaino", description: "15-20 litri, leggero e con schienale traspirante" },
@@ -98,7 +155,7 @@ const Gite = () => {
     { icon: FaFirstAid, title: "Kit di primo soccorso", description: "Cerotti, disinfettante, antinfiammatorio, medicinali personali" },
     { icon: FaMap, title: "Mappa / GPS", description: "Traccia del sentiero salvata offline sul telefono" },
     { icon: FaPhone, title: "Cellulare carico", description: "Con power bank e numeri di emergenza" },
-    { icon: FaWalking, title: "Scarpe da trekking", description: "Robuste, già collaudate, con suola goretex" },
+    { icon: FaWalking, title: "Scarpe da trekking", description: "Robuste, già collaudate, con suola scolpita" },
     { icon: FaHatWizard, title: "Abbigliamento a strati", description: "Maglia tecnica, felpa (fa freddo!), pantaloni lunghi" },
   ];
 
@@ -121,33 +178,30 @@ const Gite = () => {
               Le nostre gite
             </h2>
             <p className="text-lg text-gray-600 font-light leading-relaxed mt-4 max-w-3xl mx-auto">
-              Ogni gita viene svelata la sera prima del suo svolgimento.
+              Scegli il percorso che fa per te tra le tre categorie. Ogni gita ha diverse opzioni!
             </p>
           </div>
 
-          {/* Tabs */}
+          {/* Tabs principali */}
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             {Object.keys(giteData).map((key) => {
               const gita = giteData[key];
-              const { isAvailable } = getGitaStatus(key);
               const isActive = activeTab === key;
               return (
                 <button
                   key={key}
                   onClick={() => {
-                    if (isAvailable) setActiveTab(key);
+                    setActiveTab(key);
+                    setActiveSubTab(0);
                   }}
                   className={`px-6 py-3 rounded-full font-bold text-lg transition-all duration-300 flex items-center gap-2 ${
                     isActive
                       ? "bg-clu-primary text-white shadow-lg scale-105"
                       : "bg-white text-gray-700 hover:bg-gray-100 shadow-md"
-                  } ${!isAvailable && "opacity-50 cursor-not-allowed"}`}
-                  disabled={!isAvailable}
-                  title={!isAvailable ? `Disponibile dal ${availableDate.toLocaleDateString('it-IT')} alle 17:00` : ""}
+                  }`}
                 >
                   <gita.icon className="text-xl" />
                   {gita.label}
-                  {!isAvailable && <FaLock className="text-sm ml-1" />}
                 </button>
               );
             })}
@@ -163,84 +217,94 @@ const Gite = () => {
               transition={{ duration: 0.5 }}
               className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-gray-100"
             >
-              {isAvailable ? (
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div>
-                    <h3 className="text-3xl font-bold text-clu-primary mb-4 flex items-center gap-3">
-                      <activeGita.icon className="text-clu-accent" />
-                      {activeGita.label}
-                      <span className="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium">
-                        Disponibile!
-                      </span>
-                    </h3>
-                    <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                      {activeGita.description}
-                    </p>
-                    <div className="space-y-4">
-                      {[
-                        { icon: FaMapMarkerAlt, label: "Distanza", value: activeGita.distance },
-                        { icon: FaMountain, label: "Dislivello", value: activeGita.elevation },
-                        { icon: FaClock, label: "Durata", value: activeGita.duration },
-                        { icon: FaSignOutAlt, label: "Difficoltà", value: activeGita.difficulty },
-                        { icon: FaMapMarkerAlt, label: "Ritrovo", value: activeGita.meeting },
-                      ].map((item, i) => (
-                        <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
-                          <item.icon className="text-clu-accent text-xl" />
-                          <div>
-                            <span className="text-sm text-gray-500">{item.label}</span>
-                            <p className="font-semibold text-gray-800">{item.value}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    {activeGita.komoot && (
-                      <a
-                        href={activeGita.komoot}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-[#9fb53a] text-white font-bold rounded-xl shadow-md hover:bg-[#8da32f] transition-colors duration-300"
-                      >
-                        <FaExternalLinkAlt /> Percorso su Komoot
-                      </a>
-                    )}
-                  </div>
-                  <div className="bg-gradient-to-br from-clu-primary/5 to-clu-accent/5 rounded-2xl p-6 border border-clu-accent/20">
-                    <h4 className="text-xl font-bold text-clu-primary mb-4">
-                      <FaMap className="inline mr-2" /> Consigli per questa gita
-                    </h4>
-                    <p className="text-gray-700 leading-relaxed">
-                      {activeGita.notes}
-                    </p>
-                    <div className="mt-4 bg-white/60 rounded-xl p-4">
-                      <p className="text-sm text-gray-500">
-                        <strong>Attenzione:</strong> Verifica sempre le condizioni meteo prima di partire.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center py-12 flex flex-col items-center gap-4">
-                  <FaHourglassHalf className="text-6xl text-clu-accent/50" />
-                  <h3 className="text-2xl font-bold text-gray-700">
-                    {activeGita.label}
-                  </h3>
-                  <p className="text-gray-500 text-lg">
-                    I dettagli di questa gita saranno disponibili a partire dal{" "}
-                    <strong className="text-clu-primary">
-                      {availableDate.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-                    </strong>{" "}
-                    alle <strong>17:00</strong>.
-                  </p>
-                  <div className="bg-gray-100 rounded-full px-6 py-2 text-sm text-gray-600 flex items-center gap-2">
-                    <FaLock className="text-clu-accent" /> 
-                    <span>Prossimamente</span>
-                  </div>
+              {/* Sottotabs */}
+              {activeCategory.options.length > 1 && (
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {activeCategory.options.map((option, index) => (
+                    <button
+                      key={option.id}
+                      onClick={() => setActiveSubTab(index)}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                        activeSubTab === index
+                          ? "bg-clu-primary text-white shadow-md"
+                          : "bg-gray-100 text-gray-600 hover:bg-gray-200"
+                      }`}
+                    >
+                      {option.name}
+                    </button>
+                  ))}
                 </div>
               )}
+
+              <div className="grid lg:grid-cols-2 gap-8">
+                {/* Colonna sinistra: info */}
+                <div>
+                  <h3 className="text-2xl font-bold text-clu-primary mb-4 flex items-center gap-3">
+                    <activeCategory.icon className="text-clu-accent" />
+                    {activeGita.name}
+                    <span className="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full font-medium whitespace-nowrap">
+                      Disponibile!
+                    </span>
+                  </h3>
+                  <p className="text-gray-600 leading-relaxed mb-6">
+                    {activeGita.description}
+                  </p>
+
+                  <div className="space-y-3">
+                    {[
+                      { icon: FaMapMarkerAlt, label: "Distanza", value: activeGita.distance },
+                      { icon: FaMountain, label: "Dislivello", value: activeGita.elevation },
+                      { icon: FaClock, label: "Durata stimata", value: activeGita.duration },
+                      { icon: FaSignOutAlt, label: "Difficoltà", value: activeGita.difficulty },
+                    ].map((item, i) => (
+                      <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+                        <item.icon className="text-clu-accent text-xl" />
+                        <div>
+                          <span className="text-sm text-gray-500">{item.label}</span>
+                          <p className="font-semibold text-gray-800">{item.value}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Colonna destra: mappa con pulsante */}
+                <div>
+                  <h4 className="text-xl font-bold text-clu-primary mb-4 flex items-center gap-2">
+                    <FaMap className="text-clu-accent" />
+                    Mappa del percorso
+                  </h4>
+                  <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-gradient-to-br from-gray-50 to-blue-50 p-8 text-center">
+                    <div className="flex flex-col items-center justify-center">
+                      <FaMap className="text-7xl text-clu-accent/40 mb-4" />
+                      <h5 className="text-lg font-bold text-gray-700 mb-2">
+                        {activeGita.name}
+                      </h5>
+                      <p className="text-gray-500 text-sm mb-4 max-w-xs">
+                        Visualizza il percorso completo su Wikiloc con altimetria, waypoint e dettagli.
+                      </p>
+                      <a
+                        href={activeGita.wikiloc}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 bg-[#9fb53a] text-white font-bold rounded-xl shadow-md hover:bg-[#8da32f] transition-colors duration-300"
+                      >
+                        <FaExternalLinkAlt /> Apri su Wikiloc
+                      </a>
+                    </div>
+                  </div>
+                  <div className="mt-3 bg-blue-50 rounded-xl p-3 border border-blue-100">
+                    <p className="text-xs text-gray-500 flex items-center gap-1">
+                      <FaMap className="text-clu-accent" />
+                      Clicca sul pulsante per visualizzare la mappa interattiva, l'altimetria e tutti i dettagli del percorso su Wikiloc.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </motion.div>
           </AnimatePresence>
 
-          {/* SEZIONE CONSIGLI DI PREPARAZIONE - SEMPRE VISIBILE */}
+          {/* SEZIONE CONSIGLI DI PREPARAZIONE */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -283,9 +347,10 @@ const Gite = () => {
               </h4>
               <ul className="list-disc list-inside text-gray-700 space-y-1">
                 <li>Verifica sempre le previsioni meteo la sera prima.</li>
-                <li>Controlla l'attrezzatura e lo zaino prima di partire</li>
+                <li>Controlla l'attrezzatura e lo zaino prima di partire.</li>
                 <li>Rispetta il passo della guida e segui le indicazioni durante il percorso.</li>
                 <li>Porta con te un cambio asciutto da lasciare in auto (se disponibile).</li>
+                <li>In caso di gite lunghe, parti presto e tieni conto del tempo di percorrenza.</li>
               </ul>
             </div>
           </motion.div>
